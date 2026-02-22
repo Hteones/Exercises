@@ -2,7 +2,9 @@
 
 package dev.jorgecastillo.compose.app.ui.composables
 
+import android.R.attr.content
 import android.annotation.SuppressLint
+import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,34 +35,35 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import dev.jorgecastillo.compose.app.R
 import dev.jorgecastillo.compose.app.data.FakeSpeakerRepository
 import dev.jorgecastillo.compose.app.models.Speaker
 import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
 
+@SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
 fun SpeakersScreen(speakers: List<Speaker>) {
-    Scaffold(topBar = {
-        TopAppBar(title = { Text("Speakers") })
-    }, floatingActionButton = {
-        FloatingActionButton(onClick = { /*TODO*/ }) {
-            Icon(
-                painter = rememberVectorPainter(image = Icons.Default.Add),
-                contentDescription = stringResource(id = R.string.content_desc_fab_add_speaker)
-            )
-        }
-    }, content = { contentPadding ->
-        Column(
-            Modifier
-                .padding(contentPadding)
-                .verticalScroll(rememberScrollState())
-                .testTag("SpeakersList")
-        ) {
-            speakers.forEach { speaker ->
-                SpeakerCard(speaker)
+    Scaffold(
+        topBar = { TopAppBar(title = {Text("speakers")}) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = { /*TODO*/}) {
+                Icon(
+                    painter = rememberVectorPainter(image = Icons.Default.Add) ,
+                    contentDescription = stringResource (R.string.content_desc_fab_add_speaker)
+                    )
+                }
+            },
+            content = { paddingValues ->
+                Column(modifier = Modifier
+                    .padding(paddingValues)
+                    .verticalScroll(rememberScrollState())
+                    .testTag("speakers")
+                ) {
+                speakers.forEach {SpeakerCard(speaker = it) }
+                }
             }
-        }
-    })
+    )
 }
 
 @Composable
@@ -71,24 +74,20 @@ fun SpeakerCard(speaker: Speaker, onClick: (Speaker) -> Unit = {}) {
             .fillMaxWidth()
             .padding(dimensionResource(id = R.dimen.spacing_small))
     ) {
-        Row(Modifier.padding(dimensionResource(id = R.dimen.spacing_regular))) {
+        Row {
             Image(
-                painter = painterResource(avatarResForId(speaker.id)),
-                contentDescription = stringResource(
-                    id = R.string.content_desc_speaker_avatar,
-                    speaker.name
-                ),
+                painter = painterResource(id = avatarResForId(id = speaker.id)),
+                contentDescription = stringResource(R.string.content_desc_speaker_avatar, speaker.name),
                 contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(dimensionResource(id = R.dimen.avatar_size))
+                modifier = Modifier.size(dimensionResource(id = R.dimen.avatar_size))
                     .clip(CircleShape)
             )
-            Column(Modifier.padding(start = dimensionResource(id = R.dimen.spacing_regular))) {
-                Text(text = speaker.name, style = MaterialTheme.typography.h6)
-                Text(text = speaker.company, style = MaterialTheme.typography.caption)
-            }
         }
-    }
+        Column() {
+            Text(speaker.name, style = MaterialTheme.typography.h6)
+            Text(speaker.company, style = MaterialTheme.typography.body2)
+        }
+}
 }
 
 @SuppressLint("DiscouragedApi")

@@ -1,6 +1,8 @@
 package dev.jorgecastillo.compose.app.ui.composables
 
 import android.util.Log
+import android.widget.Button
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -13,15 +15,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SocialNetworkUser(name: String, location: String, onFollow: () -> Unit) {
-    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+fun SocialNetworkUser(name: String, location: String, onFollow: () -> Unit ) {
+    Row(modifier = Modifier.padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
         Column {
             Text(name)
             Text(location)
         }
-        Button(modifier = Modifier.padding(start = 16.dp), onClick = onFollow) {
-            Text("Follow")
-        }
+            Button(modifier = Modifier.padding(start = 16.dp), onClick = onFollow) {
+                Text("Follow")
+            }
+
     }
 }
 

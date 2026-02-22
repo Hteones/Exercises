@@ -12,7 +12,7 @@ import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
 @Composable
 fun NamePlate(name: String) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(name)
+        Text(text = name)
     }
 }
 
