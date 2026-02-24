@@ -143,7 +143,12 @@ class Exercise5Test {
 enum class Corner {
     TopLeft, TopRight, BottomLeft, BottomRight
 }
-
+/*
+* 1. Use [Modifier.layout] to place the modified node (FloatingActionButton) at the corresponding
+*    corner given by its single argument. Remember to use [Pleaceable.placeRelative] in order to
+*    place the node (once measured) in x and y coordinates relative to its parent.
+*
+*/
 fun Modifier.alignToCorner(corner: Corner) = layout { measurable, constraints ->
     // Measure the composable
     val placeable = measurable.measure(constraints)
@@ -152,21 +157,23 @@ fun Modifier.alignToCorner(corner: Corner) = layout { measurable, constraints ->
         when (corner) {
             Corner.TopLeft -> {
                 placeable.placeRelative(0, 0)
+
             }
 
             Corner.TopRight -> {
                 placeable.placeRelative(constraints.maxWidth - placeable.width, 0)
+
             }
 
             Corner.BottomLeft -> {
                 placeable.placeRelative(0, constraints.maxHeight - placeable.height)
+
             }
 
             Corner.BottomRight -> {
-                placeable.placeRelative(
-                    constraints.maxWidth - placeable.width,
-                    constraints.maxHeight - placeable.height
-                )
+                placeable.placeRelative(constraints.maxWidth - placeable.width, constraints.maxHeight - placeable.height)
+
+
             }
         }
     }

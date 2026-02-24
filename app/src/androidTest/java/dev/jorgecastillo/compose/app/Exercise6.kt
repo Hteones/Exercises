@@ -2,6 +2,7 @@
 
 package dev.jorgecastillo.compose.app
 
+import android.R
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Text
@@ -38,13 +39,15 @@ import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
  */
 fun Modifier.circledRainbowBorder(strokeWidth: Float): Modifier =
     drawWithContent {
-        drawCircle(color = Color.White, radius = size.width / 2 - strokeWidth)
+        drawCircle(Color.White, radius = size.width / 2f - strokeWidth)
         drawContent()
         drawCircle(
             brush = Brush.linearGradient(
                 listOf(Color.Magenta, Color.Cyan)),
-            radius = size.width / 2  - strokeWidth,
-            style = Stroke(width = strokeWidth)
+            radius = size.width - strokeWidth,
+            style = Stroke(
+                width = strokeWidth
+            )
         )
     }
 
